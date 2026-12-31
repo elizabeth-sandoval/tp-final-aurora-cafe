@@ -1,0 +1,310 @@
+/* =========================================
+   FASE 1: FUNDAMENTOS Y ESTILO GLOBAL
+   ========================================= */
+
+/* Configuración de Variables en :root usando HEX, RGB y HSL */
+:root {
+  --color-espresso: #2c1e16;             /* HEX: Café oscuro principal */
+  --color-caramelo: hsl(28, 65%, 48%);   /* HSL: Acento cálido */
+  --color-crema: rgb(249, 244, 238);     /* RGB: Fondo claro principal */
+  --color-arena: #e8dccb;                /* HEX: Bordes y filas alternas */
+  --color-texto: rgb(58, 46, 39);        /* RGB: Texto general */
+  --color-blanco: #ffffff;               /* HEX: Superficie de tarjetas */
+
+  /* Tipografías con fallbacks */
+  --font-titulo: 'Playfair Display', Georgia, serif;
+  --font-cuerpo: 'DM Sans', Arial, sans-serif;
+}
+
+/* Reseteo universal con border-box */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Fuente base en html para trabajar con rem */
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-cuerpo);
+  background-color: var(--color-crema);
+  color: var(--color-texto);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-titulo);
+  color: var(--color-espresso);
+}
+
+h2 {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+/* =========================================
+   FASE 2: ESTRUCTURA Y SELECTORES AVANZADOS
+   ========================================= */
+
+/* Navegación sticky y control de capas (z-index) */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-espresso);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 2rem;
+  flex-wrap: wrap;
+}
+
+/* Combinador de hijo directo (nav > a) */
+nav > a {
+  color: var(--color-crema);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.4em 0.8em;
+  border-radius: 4px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+nav > a:hover {
+  color: var(--color-espresso);
+  background-color: var(--color-arena);
+}
+
+nav > a.logo {
+  font-family: var(--font-titulo);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-right: auto;
+}
+
+/* Demostración de Especificidad:
+   Selector de clase (.btn-pedir) = (0, 1, 0) */
+.btn-pedir {
+  background-color: #999999;
+  color: var(--color-blanco);
+  border: none;
+  padding: 0.7em 1.4em;
+  font-size: 1rem;
+  font-family: var(--font-cuerpo);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Selector combinado tag + clase (button.btn-pedir) = (0, 1, 1) -> Prevalece */
+button.btn-pedir {
+  background-color: var(--color-caramelo);
+  font-weight: 700;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+/* =========================================
+   FASE 3: LAYOUT CON FLEXBOX
+   ========================================= */
+
+/* Hero Section centrado en 3 líneas de Flexbox */
+.hero {
+  min-height: 55vh;
+  background-color: var(--color-espresso);
+  color: var(--color-crema);
+  padding: 2rem;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero h1 {
+  color: var(--color-crema);
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  margin-bottom: 1.5rem;
+}
+
+.btn-principal {
+  display: inline-block;
+  background-color: var(--color-caramelo);
+  color: var(--color-blanco);
+  text-decoration: none;
+  padding: 0.8em 1.6em;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+/* Galería de Comidas con flex-wrap */
+.menu-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.galeria-productos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* =========================================
+   FASE 4: MODELO DE CAJA Y POSICIONAMIENTO
+   ========================================= */
+
+.tarjeta-producto {
+  flex: 1 1 240px;
+  max-width: 300px;
+  padding: 1.5em;
+  border: 1px solid var(--color-arena);
+  margin: 1rem;
+  background-color: var(--color-blanco);
+  border-radius: 10px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.tarjeta-producto h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  padding-right: 3.5rem;
+}
+
+.tarjeta-producto .precio {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-espresso);
+  margin: 1rem 0;
+}
+
+/* Badge con position: absolute en esquina superior derecha */
+.badge-oferta {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: var(--color-espresso);
+  color: var(--color-crema);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.3em 0.7em;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   FASE 5: INTERACTIVIDAD Y PSEUDOCLASES
+   ========================================= */
+
+button.btn-pedir:hover,
+.btn-principal:hover {
+  background-color: hsl(28, 65%, 38%);
+}
+
+button.btn-pedir:active,
+.btn-principal:active {
+  transform: scale(0.96);
+}
+
+.categorias-section {
+  background-color: var(--color-blanco);
+  border-bottom: 1px solid var(--color-arena);
+  padding: 1rem;
+}
+
+.lista-categorias {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.lista-categorias li {
+  padding: 0.4em 1em;
+  border: 1px solid var(--color-arena);
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+.lista-categorias li:first-child {
+  background-color: var(--color-espresso);
+  color: var(--color-crema);
+  border-color: var(--color-espresso);
+  font-weight: 700;
+}
+
+.horarios-section {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+
+.tabla-horarios {
+  border: 1px solid var(--color-arena);
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--color-blanco);
+}
+
+.fila-horario {
+  display: flex;
+  justify-content: space-between;
+  padding: 1em 1.5em;
+}
+
+.fila-horario:nth-child(even) {
+  background-color: var(--color-arena);
+}
+
+.contacto-section {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.form-contacto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background-color: var(--color-blanco);
+  padding: 1.5em;
+  border: 1px solid var(--color-arena);
+  border-radius: 10px;
+}
+
+.form-contacto input,
+.form-contacto textarea {
+  font-family: var(--font-cuerpo);
+  font-size: 1rem;
+  padding: 0.7em;
+  border: 1px solid var(--color-arena);
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-contacto input:focus,
+.form-contacto textarea:focus {
+  border-color: var(--color-caramelo);
+  box-shadow: 0 0 0 3px hsla(28, 65%, 48%, 0.25);
+}
+
+.footer {
+  background-color: var(--color-espresso);
+  color: var(--color-crema);
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.9rem;
+}
